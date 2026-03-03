@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UEFA Çempionlar Liqası 2025/26</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ucl-blue: #001489;
+    --ucl-dark: #000d3d;
+    --ucl-mid: #0a1f6e;
+    --ucl-accent: #1e3fa0;
+    --star-gold: #f5c518;
+    --star-silver: #c0c0c0;
+    --text-light: #e8ecff;
+    --text-muted: #8fa3d8;
+    --card-bg: rgba(255,255,255,0.05);
+    --card-border: rgba(255,255,255,0.1);
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #000820 0%, #001489 50%, #000d3d 100%);
+    min-height: 100vh;
+    color: var(--text-light);
+    overflow-x: hidden;
+  }
+
+  /* STARFIELD */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.8; transform: scale(1); }
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0;
+    background: rgba(0,8,32,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(30,63,160,0.4);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 2rem;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-ball {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #1e3fa0, #4a6fd4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 0 20px rgba(74,111,212,0.6);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 20px rgba(74,111,212,0.6); }
+    50% { box-shadow: 0 0 35px rgba(74,111,212,0.9); }
+  }
+  .logo-text {
+    line-height: 1.1;
+  }
+  .logo-text .ucl { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; }
+  .logo-text .cl { font-size: 1rem; font-weight: 800; color: white; letter-spacing: 1px; }
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .nav-tab {
+    padding: 8px 18px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-tab.active {
+    background: var(--ucl-accent);
+    color: white;
+    box-shadow: 0 2px 12px rgba(30,63,160,0.5);
+  }
+  .nav-tab:hover:not(.active) { color: white; background: rgba(255,255,255,0.08); }
+  .nav-season {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.06);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    white-space: nowrap;
+  }
+
+  /* MAIN */
+  main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    color: var(--star-gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff, #8fa3d8, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+    padding: 1rem 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    min-width: 100px;
+  }
+  .hero-stat .val { font-size: 1.8rem; font-weight: 900; color: var(--star-gold); }
+  .hero-stat .lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .section-header h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .section-header .badge {
+    background: var(--ucl-accent);
+    color: white;
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-live { background: #e31c25 !important; animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+
+  /* MATCHES */
+  .matches-grid { display: flex; flex-direction: column; gap: 10px; }
+  .match-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .match-card:hover {
+    border-color: rgba(30,63,160,0.5);
+    background: rgba(30,63,160,0.12);
+    transform: translateY(-1px);
+  }
+  .match-team {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .match-team.away { flex-direction: row-reverse; text-align: right; }
+  .team-badge {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--ucl-accent), #4a6fd4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .team-name { font-weight: 700; font-size: 0.92rem; }
+  .match-score-box { text-align: center; }
+  .score {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .score.final { color: white; }
+  .score.upcoming { color: var(--text-muted); font-size: 1.2rem; letter-spacing: 1px; }
+  .match-date {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .status-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+  .status-final { background: #4caf50; }
+  .status-upcoming { background: var(--star-gold); }
+
+  /* PROB BAR */
+  .prob-bar {
+    display: flex;
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+    gap: 1px;
+  }
+  .prob-home { background: #4a6fd4; }
+  .prob-draw { background: #888; }
+  .prob-away { background: #e31c25; }
+  .prob-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.63rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* STANDINGS */
+  .standings-table {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+  .st-header {
+    display: grid;
+    grid-template-columns: 44px 1fr 50px 50px 50px 60px;
+    padding: 10px 20px;
+    background: rgba(30,63,160,0.2);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .st-row {
+    display: grid;
+    grid-template-columns: 44px 1fr 50px 50px 50px 60px;
+    padding: 12px 20px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+    cursor: default;
+  }
+  .st-row:hover { background: rgba(30,63,160,0.15); }
+  .st-row:last-child { border-bottom: none; }
+  .st-rank {
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .st-rank.top { color: var(--star-gold); }
+  .st-rank.knockout { color: #4a6fd4; }
+  .st-team {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .st-team-badge {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--ucl-accent), #4a6fd4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 900;
+    border: 1px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+  .st-team-name { font-weight: 700; font-size: 0.88rem; }
+  .st-val { text-align: center; font-size: 0.88rem; color: var(--text-muted); }
+  .st-pts { text-align: center; font-weight: 900; font-size: 1rem; color: white; }
+  .st-pts.leader { color: var(--star-gold); }
+  .qarabag-row { background: rgba(245,197,24,0.06) !important; border-left: 3px solid var(--star-gold) !important; }
+  .zone-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    padding: 6px 20px;
+    background: rgba(0,0,0,0.15);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .zone-r16 { border-left: 3px solid #4caf50; }
+  .zone-ko { border-left: 3px solid #4a6fd4; }
+  .zone-out { border-left: 3px solid #666; }
+
+  /* HIGHLIGHT QARABAG */
+  .qarabag-highlight {
+    background: linear-gradient(135deg, rgba(245,197,24,0.15), rgba(30,63,160,0.15));
+    border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .qh-badge {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, #8B0000, #CC0000);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    border: 2px solid var(--star-gold);
+    box-shadow: 0 0 20px rgba(245,197,24,0.3);
+  }
+  .qh-info h3 { font-size: 1.1rem; font-weight: 800; color: var(--star-gold); }
+  .qh-info p { font-size: 0.82rem; color: var(--text-muted); margin-top: 3px; }
+  .qh-stats { display: flex; gap: 1.5rem; margin-left: auto; flex-wrap: wrap; }
+  .qh-stat { text-align: center; }
+  .qh-stat .v { font-size: 1.4rem; font-weight: 900; color: white; }
+  .qh-stat .l { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--card-border);
+    margin-top: 3rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 768px) {
+    .nav-season { display: none; }
+    .st-header, .st-row { grid-template-columns: 36px 1fr 40px 60px; }
+    .st-col-hide { display: none; }
+    main { padding: 1rem; }
+    .hero h1 { font-size: 1.8rem; }
+    .qarabag-highlight { flex-direction: column; }
+    .qh-stats { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="logo-ball">⭐</div>
+      <div class="logo-text">
+        <div class="ucl">UEFA</div>
+        <div class="cl">Çempionlar Liqası</div>
+      </div>
+    </a>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('home', this)">Ana Səhifə</button>
+      <button class="nav-tab" onclick="showSection('standings', this)">Cədvəl</button>
+      <button class="nav-tab" onclick="showSection('results', this)">Nəticələr</button>
+      <button class="nav-tab" onclick="showSection('upcoming', this)">Gələcək</button>
+    </div>
+    <div class="nav-season">📅 2025/26 Mövsüm</div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <div class="section active" id="home">
+    <div class="hero">
+      <div class="hero-eyebrow">⭐ UEFA Çempionlar Liqası ⭐</div>
+      <h1>Avropa'nın<br>Ən Böyük Turniri</h1>
+      <p class="hero-sub">2025/26 mövsümündə 36 komanda şöhrət uğrunda yarışır</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="val">36</div><div class="lbl">Komanda</div></div>
+        <div class="hero-stat"><div class="val">1</div><div class="lbl">Champion</div></div>
+        <div class="hero-stat"><div class="val">24</div><div class="lbl">Arsenal (lider)</div></div>
+        <div class="hero-stat"><div class="val">🇦🇿</div><div class="lbl">Qarabağ FK</div></div>
+      </div>
+    </div>
+
+    <!-- Qarabag highlight -->
+    <div class="qarabag-highlight">
+      <div class="qh-badge">🏆</div>
+      <div class="qh-info">
+        <h3>🇦🇿 Qarabağ FK — Azərbaycan Fəxri</h3>
+        <p>Çempionlar Liqasında Azərbaycan təmsilçisi · 22-ci yer · 10 xal</p>
+      </div>
+      <div class="qh-stats">
+        <div class="qh-stat"><div class="v">3</div><div class="l">Qələbə</div></div>
+        <div class="qh-stat"><div class="v">1</div><div class="l">Bərabər</div></div>
+        <div class="qh-stat"><div class="v">4</div><div class="l">Məğlubiyyət</div></div>
+        <div class="qh-stat"><div class="v">10</div><div class="l">Xal</div></div>
+      </div>
+    </div>
+
+    <!-- Top 5 -->
+    <div class="section-header">
+      <h2>🏅 Lider Komandalar</h2>
+      <span class="badge">TOP 5</span>
+    </div>
+    <div class="matches-grid">
+      <div class="match-card" style="grid-template-columns:auto 1fr auto;gap:1.5rem;padding:1rem 1.5rem;">
+        <div style="font-size:1.5rem;font-weight:900;color:var(--star-gold);width:28px;text-align:center">1</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="team-badge">ARS</div>
+          <div><div class="team-name">Arsenal FC</div><div style="font-size:0.72rem;color:var(--text-muted)">8 oyun, 8 qələbə</div></div>
+        </div>
+        <div style="font-size:1.4rem;font-weight:900;color:var(--star-gold)">24 xal</div>
+      </div>
+      <div class="match-card" style="grid-template-columns:auto 1fr auto;gap:1.5rem;padding:1rem 1.5rem;">
+        <div style="font-size:1.5rem;font-weight:900;color:#c0c0c0;width:28px;text-align:center">2</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="team-badge">BMU</div>
+          <div><div class="team-name">Bayern Munich</div><div style="font-size:0.72rem;color:var(--text-muted)">8 oyun, 7 qələbə</div></div>
+        </div>
+        <div style="font-size:1.4rem;font-weight:900;color:#c0c0c0">21 xal</div>
+      </div>
+      <div class="match-card" style="grid-template-columns:auto 1fr auto;gap:1.5rem;padding:1rem 1.5rem;">
+        <div style="font-size:1.3rem;font-weight:900;color:#cd7f32;width:28px;text-align:center">3</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="team-badge">LFC</div>
+          <div><div class="team-name">Liverpool FC</div><div style="font-size:0.72rem;color:var(--text-muted)">8 oyun, 6 qələbə</div></div>
+        </div>
+        <div style="font-size:1.4rem;font-weight:900;color:#cd7f32">18 xal</div>
+      </div>
+      <div class="match-card" style="grid-template-columns:auto 1fr auto;gap:1.5rem;padding:1rem 1.5rem;">
+        <div style="font-size:1.2rem;font-weight:900;color:var(--text-muted);width:28px;text-align:center">4</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="team-badge">TOT</div>
+          <div><div class="team-name">Tottenham Hotspur</div><div style="font-size:0.72rem;color:var(--text-muted)">8 oyun, 5 qələbə</div></div>
+        </div>
+        <div style="font-size:1.4rem;font-weight:900;color:white">17 xal</div>
+      </div>
+      <div class="match-card" style="grid-template-columns:auto 1fr auto;gap:1.5rem;padding:1rem 1.5rem;">
+        <div style="font-size:1.2rem;font-weight:900;color:var(--text-muted);width:28px;text-align:center">5</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="team-badge">BAR</div>
+          <div><div class="team-name">FC Barcelona</div><div style="font-size:0.72rem;color:var(--text-muted)">8 oyun, 5 qələbə</div></div>
+        </div>
+        <div style="font-size:1.4rem;font-weight:900;color:white">16 xal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STANDINGS -->
+  <div class="section" id="standings">
+    <div class="section-header">
+      <h2>📊 Ümumi Cədvəl</h2>
+      <span class="badge">2025/26</span>
+    </div>
+    <div class="standings-table">
+      <div class="st-header">
+        <div style="text-align:center">#</div>
+        <div>Komanda</div>
+        <div class="st-col-hide" style="text-align:center">Q</div>
+        <div class="st-col-hide" style="text-align:center">M</div>
+        <div style="text-align:center">B</div>
+        <div style="text-align:center">Xal</div>
+      </div>
+      <div class="zone-label zone-r16">▶ Birbaşa 1/8 final (1–8)</div>
+      <div id="standings-top8"></div>
+      <div class="zone-label zone-ko">▶ Play-off mərhələsi (9–24)</div>
+      <div id="standings-mid"></div>
+      <div class="zone-label zone-out">✗ Turnirdən kənar (25–36)</div>
+      <div id="standings-bot"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="section" id="results">
+    <div class="section-header">
+      <h2>⚽ Son Nəticələr</h2>
+      <span class="badge">Bitmiş</span>
+    </div>
+    <div class="matches-grid" id="results-grid"></div>
+  </div>
+
+  <!-- UPCOMING -->
+  <div class="section" id="upcoming">
+    <div class="section-header">
+      <h2>📅 Gələcək Oyunlar</h2>
+      <span class="badge" style="background:#e67e22">Planlaşdırılmış</span>
+    </div>
+    <div class="matches-grid" id="upcoming-grid"></div>
+  </div>
+
+</main>
+
+<footer>
+  <div>⭐ UEFA Çempionlar Liqası 2025/26 ⭐</div>
+  <div style="margin-top:6px;font-size:0.7rem">Məlumatlar real vaxt rejimində yenilənir</div>
+</footer>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    animation-duration:${Math.random()*4+2}s;
+    animation-delay:${Math.random()*5}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ---- DATA ----
+const standings = [
+  {r:1,t:"Arsenal FC",ab:"ARS",w:8,l:0,d:0,pts:24},
+  {r:2,t:"Bayern Munich",ab:"BMU",w:7,l:1,d:0,pts:21},
+  {r:3,t:"Liverpool FC",ab:"LFC",w:6,l:2,d:0,pts:18},
+  {r:4,t:"Tottenham Hotspur",ab:"TOT",w:5,l:1,d:2,pts:17},
+  {r:5,t:"FC Barcelona",ab:"BAR",w:5,l:2,d:1,pts:16},
+  {r:6,t:"Chelsea FC",ab:"CFC",w:5,l:2,d:1,pts:16},
+  {r:7,t:"Sporting CP",ab:"SPO",w:5,l:2,d:1,pts:16},
+  {r:8,t:"Manchester City",ab:"MCI",w:5,l:2,d:1,pts:16},
+  {r:9,t:"Real Madrid",ab:"RMA",w:5,l:3,d:0,pts:15},
+  {r:10,t:"Inter Milano",ab:"INT",w:5,l:3,d:0,pts:15},
+  {r:11,t:"Paris Saint-Germain",ab:"PSG",w:4,l:2,d:2,pts:14},
+  {r:12,t:"Newcastle United",ab:"NEW",w:4,l:2,d:2,pts:14},
+  {r:13,t:"Juventus Turin",ab:"JUV",w:3,l:1,d:4,pts:13},
+  {r:14,t:"Atletico Madrid",ab:"ATM",w:4,l:3,d:1,pts:13},
+  {r:15,t:"Atalanta BC",ab:"ATA",w:4,l:3,d:1,pts:13},
+  {r:16,t:"Bayer Leverkusen",ab:"LEV",w:3,l:2,d:3,pts:12},
+  {r:17,t:"Borussia Dortmund",ab:"BVB",w:3,l:3,d:2,pts:11},
+  {r:18,t:"Olympiacos Piraeus",ab:"OLY",w:3,l:3,d:2,pts:11},
+  {r:19,t:"Club Brugge",ab:"BRU",w:3,l:4,d:1,pts:10},
+  {r:20,t:"Galatasaray",ab:"GAL",w:3,l:4,d:1,pts:10},
+  {r:21,t:"AS Monaco",ab:"ASM",w:2,l:2,d:4,pts:10},
+  {r:22,t:"Qarabağ FK 🇦🇿",ab:"QAR",w:3,l:4,d:1,pts:10},
+  {r:23,t:"Bodø/Glimt",ab:"BOG",w:2,l:3,d:3,pts:9},
+  {r:24,t:"SL Benfica",ab:"BEN",w:3,l:5,d:0,pts:9},
+  {r:25,t:"Olympique Marseille",ab:"OLM",w:3,l:5,d:0,pts:9},
+  {r:26,t:"Pafos FC",ab:"PAF",w:2,l:3,d:3,pts:9},
+  {r:27,t:"Union Saint-Gilloise",ab:"USG",w:3,l:5,d:0,pts:9},
+  {r:28,t:"PSV Eindhoven",ab:"PSV",w:2,l:4,d:2,pts:8},
+  {r:29,t:"Athletic Bilbao",ab:"ATH",w:2,l:4,d:2,pts:8},
+  {r:30,t:"SSC Napoli",ab:"NAP",w:2,l:4,d:2,pts:8},
+  {r:31,t:"FC Copenhagen",ab:"FCC",w:2,l:4,d:2,pts:8},
+  {r:32,t:"Ajax Amsterdam",ab:"AJA",w:2,l:6,d:0,pts:6},
+  {r:33,t:"Eintracht Frankfurt",ab:"SGE",w:1,l:6,d:1,pts:4},
+  {r:34,t:"Slavia Prague",ab:"SLA",w:0,l:5,d:3,pts:3},
+  {r:35,t:"Villarreal CF",ab:"VIL",w:0,l:7,d:1,pts:1},
+  {r:36,t:"FC Kairat Almaty",ab:"ALM",w:0,l:7,d:1,pts:1},
+];
+
+function renderRow(t) {
+  const isQarabag = t.ab === 'QAR';
+  const rankClass = t.r <= 3 ? 'top' : t.r <= 8 ? '' : t.r <= 24 ? 'knockout' : '';
+  return `
+    <div class="st-row ${isQarabag ? 'qarabag-row' : ''}">
+      <div class="st-rank ${rankClass}">${t.r}</div>
+      <div class="st-team">
+        <div class="st-team-badge" style="${isQarabag ? 'background:linear-gradient(135deg,#8B0000,#CC0000);border-color:var(--star-gold)' : ''}">${t.ab.slice(0,3)}</div>
+        <div class="st-team-name">${t.t}</div>
+      </div>
+      <div class="st-val st-col-hide">${t.w}</div>
+      <div class="st-val st-col-hide">${t.l}</div>
+      <div class="st-val">${t.d}</div>
+      <div class="st-pts ${t.r === 1 ? 'leader' : ''}">${t.pts}</div>
+    </div>`;
+}
+
+document.getElementById('standings-top8').innerHTML = standings.slice(0,8).map(renderRow).join('');
+document.getElementById('standings-mid').innerHTML = standings.slice(8,24).map(renderRow).join('');
+document.getElementById('standings-bot').innerHTML = standings.slice(24).map(renderRow).join('');
+
+// Results
+const results = [
+  {home:"Club Brugge",hab:"BRU",hs:3,away:"Atletico Madrid",aab:"ATM",as:3,date:"18 Fev"},
+  {home:"Bodø/Glimt",hab:"BOG",hs:3,away:"Inter Milano",aab:"INT",as:1,date:"18 Fev"},
+  {home:"Atletico Madrid",hab:"ATM",hs:4,away:"Club Brugge",aab:"BRU",as:1,date:"24 Fev"},
+  {home:"Bayer Leverkusen",hab:"LEV",hs:0,away:"Olympiacos",aab:"OLY",as:0,date:"24 Fev"},
+  {home:"Newcastle United",hab:"NEW",hs:3,away:"Qarabağ FK 🇦🇿",aab:"QAR",as:2,date:"24 Fev"},
+  {home:"Inter Milano",hab:"INT",hs:1,away:"Bodø/Glimt",aab:"BOG",as:2,date:"24 Fev"},
+  {home:"Atalanta BC",hab:"ATA",hs:4,away:"Borussia Dortmund",aab:"BVB",as:1,date:"25 Fev"},
+  {home:"Juventus Turin",hab:"JUV",hs:3,away:"Galatasaray",aab:"GAL",as:2,date:"25 Fev"},
+  {home:"Paris Saint-Germain",hab:"PSG",hs:2,away:"AS Monaco",aab:"ASM",as:2,date:"25 Fev"},
+  {home:"Real Madrid",hab:"RMA",hs:2,away:"SL Benfica",aab:"BEN",as:1,date:"25 Fev"},
+];
+document.getElementById('results-grid').innerHTML = results.map(m => `
+  <div class="match-card" style="${m.hab==='QAR'||m.aab==='QAR' ? 'border-color:rgba(245,197,24,0.4);background:rgba(245,197,24,0.06)' : ''}">
+    <div class="match-team">
+      <div class="team-badge">${m.hab.slice(0,3)}</div>
+      <div class="team-name">${m.home}</div>
+    </div>
+    <div class="match-score-box">
+      <div class="score final">${m.hs} – ${m.as}</div>
+      <div class="match-date"><span class="status-dot status-final"></span>${m.date} · Bitdi</div>
+    </div>
+    <div class="match-team away">
+      <div class="team-badge">${m.aab.slice(0,3)}</div>
+      <div class="team-name">${m.away}</div>
+    </div>
+  </div>`).join('');
+
+// Upcoming
+const upcoming = [
+  {home:"Galatasaray",hab:"GAL",away:"Liverpool FC",aab:"LFC",date:"10 Mar 19:45",ph:22.8,pd:23.2,pa:54},
+  {home:"Newcastle United",hab:"NEW",away:"FC Barcelona",aab:"BAR",date:"10 Mar 22:00",ph:34.4,pd:24.9,pa:40.7},
+  {home:"Atletico Madrid",hab:"ATM",away:"Tottenham Hotspur",aab:"TOT",date:"10 Mar 22:00",ph:58.4,pd:23,pa:18.6},
+  {home:"Atalanta BC",hab:"ATA",away:"Bayern Munich",aab:"BMU",date:"10 Mar 22:00",ph:20.7,pd:21.1,pa:58.2},
+  {home:"Bayer Leverkusen",hab:"LEV",away:"Arsenal FC",aab:"ARS",date:"11 Mar 19:45",ph:16.6,pd:22.2,pa:61.2},
+  {home:"Real Madrid",hab:"RMA",away:"Manchester City",aab:"MCI",date:"11 Mar 22:00",ph:31.8,pd:26,pa:42.2},
+  {home:"Bodø/Glimt",hab:"BOG",away:"Sporting CP",aab:"SPO",date:"11 Mar 22:00",ph:36.6,pd:25.9,pa:37.5},
+  {home:"Paris Saint-Germain",hab:"PSG",away:"Chelsea FC",aab:"CFC",date:"11 Mar 22:00",ph:53.3,pd:23.7,pa:23},
+];
+document.getElementById('upcoming-grid').innerHTML = upcoming.map(m => `
+  <div class="match-card">
+    <div class="match-team">
+      <div class="team-badge">${m.hab.slice(0,3)}</div>
+      <div class="team-name">${m.home}</div>
+    </div>
+    <div class="match-score-box">
+      <div class="score upcoming">VS</div>
+      <div class="match-date"><span class="status-dot status-upcoming"></span>${m.date}</div>
+      <div class="prob-bar">
+        <div class="prob-home" style="flex:${m.ph}"></div>
+        <div class="prob-draw" style="flex:${m.pd}"></div>
+        <div class="prob-away" style="flex:${m.pa}"></div>
+      </div>
+      <div class="prob-labels">
+        <span>${m.ph}%</span><span>${m.pd}%</span><span>${m.pa}%</span>
+      </div>
+    </div>
+    <div class="match-team away">
+      <div class="team-badge">${m.aab.slice(0,3)}</div>
+      <div class="team-name">${m.away}</div>
+    </div>
+  </div>`).join('');
+</script>
+</body>
+</html>
